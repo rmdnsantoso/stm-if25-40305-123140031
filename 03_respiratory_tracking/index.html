@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Respiratory Tracking — Muhammad Romadhon S (123140031)</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12h3l2.5-6 4 12 3-8 2 2H22" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-meta">IF25-40305 · Sistem Teknologi Multimedia · Tugas 3</div>
+          <h1>Respiratory Tracking dari Gerak Bahu</h1>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="status-pill" id="engine-status">Memuat library...</div>
+        <div class="identity-pill" aria-label="Identitas Mahasiswa">
+          <span class="avatar" aria-hidden="true">MR</span>
+          <div class="identity-text">
+            <strong>Muhammad Romadhon S</strong>
+            <span class="mono">NIM 123140031</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page">
+    <main class="workspace">
+      <!-- Kolom Kiri: Monitor Video & Sinyal -->
+      <div class="stage-col">
+        <section class="panel monitor-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <span class="live-dot"></span>
+              <h2>Webcam Live &amp; Tracking Bahu</h2>
+            </div>
+            <div class="monitor-badges">
+              <span class="badge mono" id="fps-badge">FPS: --</span>
+              <span class="badge badge-state" id="tracking-state">Menunggu kamera</span>
+            </div>
+          </div>
+
+          <div class="video-wrapper">
+            <video id="webcam" playsinline muted style="display:none;"></video>
+            <canvas id="video-canvas" width="640" height="480"></canvas>
+            <div class="video-overlay-msg" id="video-msg">Kamera belum aktif — klik &ldquo;Mulai Kamera&rdquo; di panel kanan</div>
+          </div>
+        </section>
+
+        <section class="panel waveform-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Sinyal Napas Real-time</h2>
+              <p class="panel-sub">Band-pass filter 0.1 – 0.7 Hz (6 – 42 BPM)</p>
+            </div>
+            <span class="badge mono" id="signal-meta">std(6s): --</span>
+          </div>
+
+          <div class="signal-screen">
+            <canvas id="signal-canvas" width="640" height="220"></canvas>
+          </div>
+
+          <div class="legend">
+            <span class="legend-item"><span class="dot dot-green"></span> Preprocessed (Band-pass + Smoothing)</span>
+            <span class="legend-item"><span class="dot dot-gray"></span> Raw Detrended</span>
+            <span class="legend-item"><span class="dot dot-orange"></span> Puncak Napas</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Kolom Kanan: Kontrol, Telemetri KPI & Panduan -->
+      <aside class="sidebar-col">
+        <section class="panel control-panel">
+          <div class="panel-header">
+            <h2>Kontrol Sesi</h2>
+            <span class="privacy-chip">100% Lokal</span>
+          </div>
+
+          <div class="action-row">
+            <button id="btn-camera" class="btn btn-primary">Mulai Kamera</button>
+            <button id="btn-reset" class="btn btn-secondary">Reset Sinyal / ROI</button>
+          </div>
+
+          <div class="control-section">
+            <span class="section-label">Pilih Metode Tracking</span>
+            <div class="method-list" role="group" aria-label="Pilih Metode Tracking">
+              <button id="btn-pose" class="method-card active" data-method="POSE">
+                <div class="method-head">
+                  <span class="method-title">Metode B: Pose</span>
+                  <span class="method-tag">MediaPipe 11 &amp; 12</span>
+                </div>
+                <span class="method-desc">Deteksi landmark bahu kiri &amp; kanan + normalisasi lebar bahu</span>
+              </button>
+
+              <button id="btn-classic" class="method-card" data-method="KLASIK">
+                <div class="method-head">
+                  <span class="method-title">Metode A: Klasik</span>
+                  <span class="method-tag">Optical Flow LK</span>
+                </div>
+                <span class="method-desc">Haar Face ROI + Shi-Tomasi &amp; Lucas-Kanade Optical Flow</span>
+              </button>
+            </div>
+          </div>
+
+          <label class="switch-row" for="chk-raw">
+            <span class="switch-text">
+              <strong>Tampilkan Sinyal Raw</strong>
+              <small>Overlay garis sinyal detrended sebelum smoothing</small>
+            </span>
+            <span class="switch">
+              <input type="checkbox" id="chk-raw" checked />
+              <span class="slider"></span>
+            </span>
+          </label>
+        </section>
+
+        <section class="panel telemetry-panel">
+          <div class="panel-header">
+            <h2>Estimasi Laju Napas</h2>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi kpi-primary">
+              <div class="kpi-label">Laju Napas (Peak)</div>
+              <div class="kpi-value mono" id="bpm-peak">--</div>
+              <div class="kpi-unit">napas / menit</div>
+            </div>
+            <div class="kpi kpi-primary">
+              <div class="kpi-label">Laju Napas (FFT)</div>
+              <div class="kpi-value mono" id="bpm-fft">--</div>
+              <div class="kpi-unit">napas / menit</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Total Napas</div>
+              <div class="kpi-value mono" id="total-breaths">0</div>
+              <div class="kpi-unit">siklus terhitung</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Window Data</div>
+              <div class="kpi-value mono" id="window-sec">0.0s</div>
+              <div class="kpi-unit">maks 30 detik</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel guide-panel">
+          <div class="panel-header">
+            <h2>Panduan Pengukuran</h2>
+          </div>
+          <ol class="guide-steps">
+            <li>Duduk tegak berjarak sekitar <strong>50–80 cm</strong> dari kamera.</li>
+            <li>Pastikan <strong>kedua bahu terlihat jelas</strong> dengan pencahayaan cukup.</li>
+            <li>Tunggu <strong>~12 detik</strong> awal agar buffer jendela sinyal stabil.</li>
+          </ol>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Privasi: Seluruh pemrosesan frame webcam berjalan lokal di browser (WebAssembly/JS). Tidak ada video atau gambar yang disimpan maupun dikirim ke server.</span>
+      <span><strong>Muhammad Romadhon S</strong> · NIM 123140031</span>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
