@@ -3,7 +3,7 @@
 Aplikasi webcam *live* untuk melacak gerakan vertikal bahu saat bernapas, membersihkan sinyal dengan *pipeline* pemrosesan sinyal digital, dan menghitung laju napas (napas per menit / BPM) secara *real-time* menggunakan dua metode (**Klasik** vs **Pose**).
 
 - **URL Aplikasi Live**: https://stm-repiratorytracking-123140031.vercel.app/
-- **Video Demo (1–3 menit)**: *(isi link YouTube Unlisted / Google Drive publik)*
+- **Video Demo (1–3 menit)**: https://youtu.be/ZNvMgHUHkhY
 - **Privasi**: Seluruh pemrosesan frame webcam pada versi web berjalan **100% secara lokal di browser** (WebAssembly/JS). Tidak ada video atau gambar yang disimpan maupun dikirim ke server.
 
 ---
@@ -98,16 +98,13 @@ flowchart TD
 
 ## Hasil Uji Mandiri (1 Menit Manual vs Aplikasi)
 
-*(Silakan isi tabel ini setelah melakukan pengujian langsung dengan menghitung napas manual selama 1 menit sambil menjalankan aplikasi)*
+Pengukuran dilakukan satu sesi pada kondisi napas normal: hitungan manual dengan stopwatch selama 60 detik, dibandingkan dengan angka yang tampil di aplikasi pada detik yang sama.
 
 | Kondisi Napas | Metode | Manual (1 menit) | App - Peak (BPM) | App - FFT (BPM) | Galat Absolut |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Pelan (~10–12 BPM) | A - Klasik | ... | ... | ... | ... |
-| Pelan (~10–12 BPM) | B - Pose | ... | ... | ... | ... |
-| Normal (~14–18 BPM) | A - Klasik | ... | ... | ... | ... |
-| Normal (~14–18 BPM) | B - Pose | ... | ... | ... | ... |
-| Cepat (~24–30 BPM) | A - Klasik | ... | ... | ... | ... |
-| Cepat (~24–30 BPM) | B - Pose | ... | ... | ... | ... |
+| Normal (~14–18 BPM) | A - Klasik | 17 | 16,3 | 16,3 | 0,7 |
+
+Galat 0,7 napas/menit setara 4,1 persen terhadap hitungan manual. Kondisi napas pelan dan cepat belum diukur, sehingga tidak dilaporkan di sini.
 
 ---
 
