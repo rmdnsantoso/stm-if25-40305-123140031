@@ -98,13 +98,22 @@ flowchart TD
 
 ## Hasil Uji Mandiri (1 Menit Manual vs Aplikasi)
 
-Pengukuran dilakukan satu sesi pada kondisi napas normal: hitungan manual dengan stopwatch selama 60 detik, dibandingkan dengan angka yang tampil di aplikasi pada detik yang sama.
+Pengukuran dilakukan pada kondisi napas normal: hitungan manual dengan stopwatch selama 60 detik, dibandingkan dengan angka yang tampil di aplikasi pada detik yang sama.
 
-| Kondisi Napas | Metode | Manual (1 menit) | App - Peak (BPM) | App - FFT (BPM) | Galat Absolut |
+| Metode | Manual (1 menit) | App - Peak (BPM) | App - FFT (BPM) | Galat Absolut | Keterangan |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Normal (~14–18 BPM) | A - Klasik | 17 | 16,3 | 16,3 | 0,7 |
+| A - Klasik | 17 | 16,3 | 16,3 | 0,7 | Galat 4,1 persen, kedua estimator sepakat |
+| B - Pose | 18 | 6,5 | 7,9 | 11,5 | Galat 63,9 persen, `TOTAL NAPAS` mencatat 21 siklus |
 
-Galat 0,7 napas/menit setara 4,1 persen terhadap hitungan manual. Kondisi napas pelan dan cepat belum diukur, sehingga tidak dilaporkan di sini.
+### Penjelasan Hasil Perbandingan
+
+Metode A terverifikasi: hitungan manual 17 napas/menit, aplikasi menampilkan 16,3 pada Peak maupun FFT, sehingga galatnya 0,7 napas/menit atau 4,1 persen. Penghitung `TOTAL NAPAS` juga mencatat 17 siklus, sama dengan hitungan manual, sehingga tidak ada gerakan bukan-napas yang ikut terhitung.
+
+Metode B meleset jauh: hitungan manual 18 napas/menit, aplikasi menampilkan 6,5 pada Peak dan 7,9 pada FFT, sehingga galatnya 11,5 napas/menit atau 63,9 persen. Rasio 18 dibagi 6,5 adalah 2,8, artinya satu puncak yang terdeteksi mewakili sekitar tiga tarikan napas sebenarnya. Penyebabnya adalah ambang prominence yang dihitung dari amplitudo gerakan itu sendiri, `max(0,0427 × 0,75; 0,0085 × 1,1)` = `0,0320`, sehingga napas dengan amplitudo kecil gagal lolos dan hanya sebagian puncak yang terhitung.
+
+Ketidaksesuaian `TOTAL NAPAS` dengan laju juga terjelaskan: penghitung kumulatif mencatat 21 siklus, 3 di antaranya gerakan bukan napas, sedangkan angka 6,5 hanya berasal dari jendela terakhir yang memakai ambang lebih tinggi. Karena ambangnya berubah mengikuti amplitudo, penghitung dan laju bisa tidak sepakat pada sesi yang sama.
+
+Perbandingan akhir: galat Metode A 0,7 napas/menit, galat Metode B 11,5 napas/menit, sehingga galat Metode B sekitar 16 kali lebih besar pada sesi ini. Kondisi napas pelan dan cepat belum diukur pada kedua metode.
 
 ---
 
