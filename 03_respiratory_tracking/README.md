@@ -2,7 +2,7 @@
 
 Aplikasi webcam *live* untuk melacak gerakan vertikal bahu saat bernapas, membersihkan sinyal dengan *pipeline* pemrosesan sinyal digital, dan menghitung laju napas (napas per menit / BPM) secara *real-time* menggunakan dua metode (**Klasik** vs **Pose**).
 
-- **URL Aplikasi Live**: *(isi link GitHub Pages / Vercel / Netlify setelah deploy)*
+- **URL Aplikasi Live**: https://stm-repiratorytracking-123140031.vercel.app/
 - **Video Demo (1–3 menit)**: *(isi link YouTube Unlisted / Google Drive publik)*
 - **Privasi**: Seluruh pemrosesan frame webcam pada versi web berjalan **100% secara lokal di browser** (WebAssembly/JS). Tidak ada video atau gambar yang disimpan maupun dikirim ke server.
 

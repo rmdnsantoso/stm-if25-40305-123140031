@@ -43,6 +43,8 @@ Menganalisis rekaman suara pembacaan berita (`audio_original.wav`, 48.000 Hz, du
 * **Eksperimen Resampling & Aliasing ($48\text{ kHz} \rightarrow 8\text{ kHz}$):** Membuktikan munculnya pantulan frekuensi palsu (*aliasing*) pada metode *Naive Decimation* (`y[::6]`) di rentang `2.000 – 4.000 Hz`, serta membuktikan efektivitas peredaman *aliasing* menggunakan filter *Low-Pass* pada `scipy.signal.resample_poly`.
 
 ### 📌 [Tugas 3: Respiratory Tracking dari Gerak Bahu](./03_respiratory_tracking)
+**🌐 Aplikasi Web Live:** [https://stm-repiratorytracking-123140031.vercel.app/](https://stm-repiratorytracking-123140031.vercel.app/)
+
 Aplikasi webcam *live* untuk melacak gerakan vertikal bahu saat bernapas, membersihkan sinyal dengan *pipeline* pemrosesan sinyal digital (DSP), dan menghitung laju napas (BPM) secara *real-time*:
 * **Dua Metode Pelacakan Bahu:**
   * **Metode A (Klasik — Optical Flow):** Pra-pemrosesan *Grayscale → CLAHE → Gaussian Blur 5×5*, penentuan *Auto-ROI* bahu berbasis deteksi wajah *Haar Cascade*, ekstraksi fitur *Shi-Tomasi*, serta pelacakan gerak vertikal (*median `dy`*) dengan *Pyramidal Lucas-Kanade Optical Flow*.
