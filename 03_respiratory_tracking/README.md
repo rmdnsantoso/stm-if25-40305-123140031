@@ -122,4 +122,8 @@ flowchart TD
 1. Gerakan tubuh besar (berdiri, menoleh drastis, atau mengayunkan tangan ke bahu) tetap mengganggu sinyal sesaat selama beberapa detik di dalam jendela geser.
 2. Pada pencahayaan sangat gelap, deteksi fitur klasik maupun akurasi landmark pose menurun.
 
+---
 
+## Bagian yang Dibantu AI
+- Penulisan boilerplate UI web (`index.html`, `style.css`), integrasi API `MediaPipe Tasks Vision` & `OpenCV.js`, implementasi filter IIR/FFT di JavaScript & Python, serta pembuatan grafik bukti preprocessing.
+- Rancangan arsitektur pipeline, pemilihan parameter, pengujian mandiri, dan analisis perbandingan metode dirancang dan diverifikasi oleh mahasiswa.
