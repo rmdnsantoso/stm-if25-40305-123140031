@@ -77,9 +77,13 @@ flowchart TD
 | :--- | :--- | :--- |
 | `window_sec` | `30.0 s` | Cukup panjang untuk memuat 5–10 siklus napas sehingga resolusi FFT dan median interval stabil. |
 | `target_fs` | `15.0 Hz` | Jauh di atas batas Nyquist untuk frekuensi napas maksimal (`0.7 Hz` → min `1.4 Hz`) namun ringan di CPU/browser. |
+| `min_ready_sec` | `12.0 s` | Durasi minimal pengumpulan data awal agar jendela analisis dan filter stabil sebelum menghitung BPM. |
 | Band-pass `Wn` | `0.1 – 0.7 Hz` | Rentang fisiologis napas manusia (6–42 BPM). |
+| Moving Average | `5 sampel` | Meredam riak halus sisa band-pass sebelum deteksi puncak. |
 | `min_dist` Peak | `1.4 s` | Mencegah dua puncak terdeteksi terlalu berdekatan (> 42 BPM). |
-| `min_signal_std` | `0.006` (Pose) / `0.35` (Klasik) | Membedakan gerak napas nyata dari *jitter* saat pengguna diam. |
+| `prominence` Peak | `max(std × 0.75, minStd × 1.1)` (Web) / `max(std × 0.6, minStd × 0.8)` (Desktop) | Memastikan hanya puncak napas signifikan yang dihitung, bukan fluktuasi kecil. |
+| `min_signal_std` | `0.0085` (Pose Web) / `0.006` (Pose Desktop) / `0.35` (Klasik) | Membedakan gerak napas nyata dari *jitter* saat pengguna diam. |
+| `EMA α` (Pose) | `0.25` | Menghaluskan *jitter* landmark MediaPipe secara *real-time* tanpa *lag* berlebih. |
 
 ---
 
