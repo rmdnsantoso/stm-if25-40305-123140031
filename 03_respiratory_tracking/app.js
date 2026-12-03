@@ -665,8 +665,22 @@ function loadOpenCvLazily() {
 }
 
 function drawSignalChart(analysis, showRaw, minPlotScale) {
-  const w = signalCanvas.width;
-  const h = signalCanvas.height;
+  // Samakan resolusi internal kanvas dengan ukuran tampil agar garis tetap tajam di layar HP
+  const dpr = window.devicePixelRatio || 1;
+  const cssW = signalCanvas.clientWidth || 640;
+  const cssH = signalCanvas.clientHeight || 210;
+  const wantW = Math.round(cssW * dpr);
+  const wantH = Math.round(cssH * dpr);
+  if (signalCanvas.width !== wantW || signalCanvas.height !== wantH) {
+    signalCanvas.width = wantW;
+    signalCanvas.height = wantH;
+  }
+
+  // Gambar dalam satuan CSS piksel; transform menangani kerapatan piksel layar
+  signalCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const w = cssW;
+  const h = cssH;
   signalCtx.fillStyle = "#10131b";
   signalCtx.fillRect(0, 0, w, h);
 
@@ -683,7 +697,17 @@ function drawSignalChart(analysis, showRaw, minPlotScale) {
   signalCtx.lineTo(padL + plotW, midY);
   signalCtx.stroke();
 
-  if (!analysis || analysis.filtered.length < 2) return;
+  if (!analysis || analysis.filtered.length < 2) {
+    // Keadaan kosong: beri keterangan agar panel gelap tidak tampak seperti galat
+    signalCtx.fillStyle = "#5c6577";
+    signalCtx.font = '13px "JetBrains Mono", ui-monospace, monospace';
+    signalCtx.textAlign = "center";
+    signalCtx.textBaseline = "middle";
+    signalCtx.fillText("Menunggu data sinyal dari kamera", w / 2, midY - 8);
+    signalCtx.font = '11px "Inter", system-ui, sans-serif';
+    signalCtx.fillText("Tekan Mulai Kamera pada bagian Kontrol Sesi", w / 2, midY + 12);
+    return;
+  }
 
   let maxAbs = minPlotScale;
   for (let i = 0; i < analysis.filtered.length; i++) {
@@ -906,6 +930,15 @@ btnPose.addEventListener("click", () => setMethod("POSE"));
 btnClassic.addEventListener("click", () => setMethod("KLASIK"));
 btnReset.addEventListener("click", () => setMethod(mode));
 chkRaw.addEventListener("change", () => drawSignalChart(lastAnalysis, chkRaw.checked, mode === "POSE" ? 0.02 : 1.5));
+
+// Gambar ulang saat lebar berubah (rotasi HP / ubah ukuran jendela) agar kanvas tetap tajam
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    drawSignalChart(lastAnalysis, chkRaw.checked, mode === "POSE" ? 0.02 : 1.5);
+  }, 120);
+});
 
 initLibraries();
 drawSignalChart(null, true, 0.02);
